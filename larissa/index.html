@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartas pra Larissa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE: carinhoso, bem-humorado com o atraso, íntimo
+   IDEA: um correio que chegou atrasado: porta com portinhola, cartas no chão, mural de cortiça, cartões-postais
+   PICTURE: a sala desenhada — parede de barro, porta vinho, janela com ipê amarelo, plantas e a golden
+   COLOUR and TYPE: barro/terracota dominante, vinho de apoio, vermelho de carimbo; ipê amarelo só na janela; Caveat + Nunito
+   LAYOUT: celular empilha sala e mural; no PC a sala fica à esquerda e o mural à direita */
+:root{
+  --bg:#a94c33;--bg-d:#8a3a25;--on-bg:#fbeee4;
+  --wall:#e3a283;--wall-d:#d48f6e;--door:#6b2219;--door-d:#521810;
+  --wood:#8f5735;--wood-d:#71432a;--cork:#c99a62;
+  --red:#d0402f;--paper:#fff8f0;--ink:#3a2219;--muted:#7a5a4a;--ipe:#f2c230;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--ipe);outline-offset:3px}
+.screen{min-height:100svh;display:none}
+.screen.on{display:block}
+.btn{min-height:48px;padding:12px 26px;border:0;border-radius:999px;background:var(--paper);color:var(--door);font-weight:800;font-size:17px;box-shadow:0 4px 0 var(--bg-d)}
+.btn.dark{background:var(--door);color:var(--paper);box-shadow:0 4px 0 #3a100a}
+.btn:active{transform:translateY(2px)}
+.back{min-height:44px;padding:8px 14px 8px 10px;border:0;border-radius:999px;background:rgba(0,0,0,.18);color:var(--on-bg);font-weight:800}
+h1,h2,h3{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+
+/* ---------- INTRO ---------- */
+#intro.on{display:grid;place-items:center;padding:32px 20px}
+.intro-wrap{max-width:520px;width:100%;text-align:center}
+.postal{position:relative;background:var(--paper);border-radius:6px;padding:34px 26px 28px;box-shadow:0 18px 40px rgba(40,10,0,.35);transform:rotate(-1.5deg);margin-bottom:28px;
+  background-image:repeating-linear-gradient(135deg,var(--red) 0 14px,transparent 14px 28px,var(--door) 28px 42px,transparent 42px 56px);background-size:100% 10px;background-repeat:no-repeat}
+.postal h1{font-size:clamp(40px,10vw,54px);color:var(--door);padding-right:70px}
+.postal p{margin:12px 0 0;font-size:17px;color:var(--muted)}
+.mark{position:absolute;top:22px;right:16px;width:84px;height:84px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;line-height:1.15;transform:rotate(14deg);opacity:.85}
+.mark s{font-size:17px}
+.late{display:inline-block;margin-top:18px;border:3px solid var(--red);color:var(--red);font-weight:800;padding:4px 12px;transform:rotate(-4deg)}
+.postal .who{text-align:left;margin-top:22px;font-family:Caveat,cursive;font-size:26px;border-bottom:1.5px dashed #d8c2b2}
+
+/* ---------- CASA ---------- */
+#casa{padding:0 0 36px}
+.top{display:flex;align-items:center;gap:10px;padding:14px max(4vw,16px);color:var(--on-bg);max-width:1240px;margin:0 auto}
+.top h2{font-size:28px;flex:1}
+.count{background:var(--paper);color:var(--door);border-radius:999px;padding:6px 14px;font-weight:800;white-space:nowrap}
+.hint{max-width:1240px;margin:0 auto 12px;width:calc(100% - 2*max(4vw,16px));background:var(--door);color:var(--paper);border-radius:14px;padding:10px 16px;font-weight:700;text-align:center;min-height:44px}
+.stage{display:grid;gap:18px;padding:0 max(4vw,16px)}
+@media(min-width:900px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;max-width:1240px;margin:0 auto}}
+
+.room{position:relative;isolation:isolate;height:clamp(380px,100vw,470px);border-radius:18px;overflow:hidden;background:var(--wall)}
+@media(min-width:900px){.room{height:620px}}
+.room::before{content:"";position:absolute;inset:0 0 auto;height:56%;background:repeating-linear-gradient(90deg,transparent 0 44px,var(--wall-d) 44px 46px);opacity:.5}
+.floor{position:absolute;left:0;right:0;bottom:0;height:44%;background:repeating-linear-gradient(90deg,transparent 0 78px,rgba(0,0,0,.14) 78px 80px),linear-gradient(var(--wood),var(--wood-d));border-top:8px solid #5a3420}
+.door{position:absolute;left:5%;bottom:calc(44% - 2px);width:34%;max-width:200px;height:50%;background:var(--door);border-radius:8px 8px 0 0;box-shadow:inset -10px 0 0 var(--door-d),0 0 0 7px #f3e2d4}
+.door::before,.door::after{content:"";position:absolute;left:14%;right:22%;border:3px solid var(--door-d);border-radius:4px}
+.door::before{top:8%;height:22%}.door::after{bottom:8%;height:30%}
+.knob{position:absolute;right:16%;top:54%;width:14px;height:14px;border-radius:50%;background:#e6b84a;box-shadow:inset -2px -2px 0 #b5882a}
+.slot{position:absolute;left:18%;right:26%;top:38%;height:22px;background:#2a1208;border-radius:4px;border:3px solid #d9a93c;padding:0;perspective:200px}
+.flap{position:absolute;inset:-3px;background:linear-gradient(#f0c75a,#c9952c);border-radius:4px;transform-origin:top;transition:transform .5s}
+.slot.open .flap{transform:rotateX(70deg)}
+.slot:not(.open){animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateY(-3px)}90%{transform:translateY(1px)}}
+.mat{position:absolute;left:0;bottom:calc(44% - 44px);width:50%;max-width:300px;height:38px;background:repeating-linear-gradient(90deg,#c84a32 0 8px,#a83a26 8px 16px);border-radius:4px}
+.win{position:absolute;left:46%;top:5%;width:38%;max-width:260px}
+.hang{position:absolute;right:3%;top:0;width:13%;max-width:80px}
+.tall{position:absolute;right:1%;bottom:calc(44% - 16px);width:19%;max-width:110px}
+.dog{position:absolute;right:20%;bottom:calc(44% - 30px);width:42%;max-width:290px;z-index:1;height:auto}
+.art{display:block;width:100%;height:auto}
+@media(max-width:600px){.hang{display:none}.win{left:45%;width:44%}.tall{width:15%}.dog{right:13%;width:44%}}
+
+.env{position:absolute;width:60px;height:40px;padding:0;border:0;background:var(--paper);border-radius:3px;box-shadow:0 3px 6px rgba(40,10,0,.4);
+  transition:transform .9s cubic-bezier(.2,.8,.3,1.05),opacity .3s;opacity:0;pointer-events:none;z-index:2}
+.env::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49%,#e8d6c8 50%,transparent 52%),linear-gradient(25deg,transparent 49%,#e8d6c8 50%,transparent 52%)}
+.env::after{content:"";position:absolute;left:50%;top:44%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--door)}
+.env.out{opacity:1;pointer-events:auto}
+.env.grupo{background:var(--red);width:72px;height:48px;z-index:3}
+.env.grupo::before{background:linear-gradient(155deg,transparent 49%,#a8301f 50%,transparent 52%),linear-gradient(25deg,transparent 49%,#a8301f 50%,transparent 52%)}
+.env.grupo::after{background:var(--ipe);width:16px;height:16px;margin:-8px}
+.env.locked{filter:grayscale(.5) brightness(.85)}
+.env.next{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(242,194,48,.8),0 3px 6px rgba(40,10,0,.4)}}
+.env.gone{opacity:0;pointer-events:none}
+@media(min-width:900px){.env{width:72px;height:48px}.env.grupo{width:86px;height:58px}}
+
+.board{background:var(--cork);border:14px solid #5a3420;border-radius:10px;padding:12px;box-shadow:0 10px 24px rgba(40,10,0,.3);
+  background-image:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:9px 9px,13px 13px}
+.board h3{margin:0 0 10px;font-size:28px;color:#4a2a15;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.cell{aspect-ratio:4/5;border-radius:3px;border:1.5px dashed rgba(74,42,21,.3)}
+.pin{position:relative;aspect-ratio:4/5;background:#fff;padding:4px 4px 12px;border:0;box-shadow:0 3px 6px rgba(0,0,0,.3);animation:pinIn .5s both}
+.pin::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--red);box-shadow:0 2px 2px rgba(0,0,0,.35)}
+.pin.g{background:#ffe9e2}.pin.g::after{background:var(--ipe)}
+.pin .ph{height:100%;font-size:9px}
+@keyframes pinIn{from{transform:scale(1.6);opacity:0}}
+.ph{position:relative;width:100%;overflow:hidden;background:linear-gradient(140deg,#e3a283,#a94c33 65%,#6b2219);display:grid;place-items:center;color:#fff;font-weight:800;text-align:center;padding:4px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph.fit img{object-fit:contain}
+.ph.fit img.blur{object-fit:cover;filter:blur(16px) brightness(.85);transform:scale(1.2)}
+
+/* ---------- CARTÃO-POSTAL ---------- */
+.veil{position:fixed;inset:0;background:rgba(30,8,2,.72);display:none;place-items:center;padding:14px;z-index:1000}
+.veil.on{display:grid}
+.letter{width:min(620px,100%);max-height:calc(100svh - 28px);overflow:auto;animation:open .45s cubic-bezier(.2,.8,.3,1.1)}
+@keyframes open{from{transform:translateY(40px) scale(.7) rotate(-6deg);opacity:0}}
+.pc{position:relative;background:var(--paper);border-radius:6px;padding:16px;display:grid;grid-template-columns:36% minmax(0,1fr);gap:14px;box-shadow:0 24px 50px rgba(0,0,0,.45);min-height:280px}
+.pc.g{background:#fff1ea}
+.pc::before{content:"";position:absolute;left:calc(36% + 15px);top:22px;bottom:22px;border-left:1.5px solid #e3cfc2}
+.pc-l{display:flex;flex-direction:column;gap:8px}
+.pc-l .ph{aspect-ratio:4/5;border-radius:2px;font-size:13px;box-shadow:0 2px 5px rgba(0,0,0,.2);transform:rotate(-2deg);border:4px solid #fff}
+.from{font-family:Caveat,cursive;font-size:25px;font-weight:700;color:var(--door);text-align:center;line-height:1.1}
+.from small{display:block;font-family:Nunito,sans-serif;font-size:12px;font-weight:700;color:var(--muted)}
+.pc-r{position:relative;padding-left:8px}
+.stamp{float:right;width:54px;height:64px;margin:0 0 6px 8px;background:var(--paper);padding:4px;
+  border:2px dashed #e3cfc2;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.stamp svg{display:block;width:100%;height:100%}
+.pm{position:absolute;right:38px;top:26px;width:52px;height:52px;border:2px solid rgba(208,64,47,.55);border-radius:50%;pointer-events:none}
+.pc-r p{font-family:Caveat,cursive;font-size:23px;line-height:1.22;margin:0;white-space:pre-line}
+.pc-r p.longo{font-size:20px}
+.to{clear:both;margin-top:14px;font-family:Caveat,cursive;font-size:21px;color:var(--muted);border-top:1.5px dashed #e3cfc2;padding-top:6px}
+.tag{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;align-self:center}
+.lbtn{display:flex;gap:10px;margin-top:14px}.lbtn .btn{flex:1;padding-inline:14px}
+.letter{perspective:1400px}
+.face{transition:transform .22s ease-in}.face.half{transform:rotateY(90deg)}
+.front{background:var(--paper);border-radius:6px;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,.45);cursor:pointer;border:0;width:100%;display:block}
+.front .ph{aspect-ratio:3/2;border-radius:3px;font-size:16px}
+.flipnote{display:block;text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-top:8px}
+@media(max-width:520px){.pc{padding:12px;gap:10px;grid-template-columns:34% minmax(0,1fr)}.pc::before{left:calc(34% + 11px)}.pc-r p{font-size:20px}.pc-r p.longo{font-size:17.5px}.from{font-size:21px}.stamp{width:42px;height:50px}.pm{right:28px;top:18px;width:42px;height:42px}}
+
+/* ---------- SOM ---------- */
+.som{position:fixed;right:14px;bottom:14px;z-index:1100;width:52px;height:52px;border-radius:50%;border:0;background:var(--paper);color:var(--door);box-shadow:0 4px 12px rgba(40,10,0,.35);display:grid;place-items:center}
+.som svg{width:26px;height:26px}
+.som .x{display:none}.som.off .x{display:inline}.som.off .w{display:none}
+.vol{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.18);color:var(--on-bg);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;margin-bottom:18px}
+/* ---------- FINAL ---------- */
+#fim{padding:14px 20px 48px;color:var(--on-bg)}
+.fim-wrap{max-width:560px;margin:0 auto;text-align:center}
+.fim-wrap h1{font-size:clamp(44px,11vw,64px);margin-top:20px}
+.fim-wrap>p{font-size:18px}
+.card{background:var(--paper);color:var(--ink);border-radius:14px;padding:22px;margin-top:22px;text-align:left;box-shadow:0 10px 24px rgba(40,10,0,.3)}
+.card h2{font-size:32px;color:var(--door)}
+.pix{font-size:clamp(34px,9vw,46px);font-weight:800;color:var(--red);white-space:nowrap}
+.card ul{padding-left:20px;margin:10px 0 0}.card li{margin:6px 0}
+.note{font-size:13px;opacity:.85;margin-top:18px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="intro" class="screen">
+  <div class="intro-wrap">
+    <div class="vol">Aumenta o volume: esse presente tem som</div>
+    <div class="postal">
+      <div class="mark"><span>BRASÍLIA<br><s>03 OUT</s><br>2026</span></div>
+      <h1>Larissa, a gente sabe…</h1>
+      <p>Seu aniversário foi dia 3 de outubro. Esse presente levou quase dois meses pra chegar.</p>
+      <p><strong>Mas chegou.</strong></p>
+      <span class="late">ENTREGA ATRASADA</span>
+      <div class="who">Para: Larissa, 30 anos</div>
+    </div>
+    <button class="btn" id="go">Tem alguém na porta…</button>
+  </div>
+</section>
+
+<section id="casa" class="screen">
+  <div class="top">
+    <button class="back" data-to="intro">‹ Voltar</button>
+    <h2>Chegou pra você</h2>
+    <span class="count" id="count">0/30</span>
+  </div>
+  <div class="hint" id="hint" aria-live="polite">Toque na abertura de cartas da porta (a dourada)</div>
+  <div class="stage">
+    <div class="room" id="room">
+      <div class="floor"></div>
+      <div class="mat"></div>
+      <div class="door">
+        <button class="slot" id="slot" aria-label="Abrir a abertura de cartas"><span class="flap"></span></button>
+        <span class="knob"></span>
+      </div>
+
+      <!-- janela com ipê amarelo -->
+      <svg class="win art" viewBox="0 0 150 130" aria-hidden="true">
+        <rect x="0" y="0" width="150" height="118" rx="6" fill="#f3e2d4"/>
+        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fd1"/><stop offset="1" stop-color="#6fb2ee"/></linearGradient><clipPath id="vid"><rect x="9" y="9" width="132" height="100"/></clipPath></defs>
+        <g clip-path="url(#vid)">
+        <rect x="9" y="9" width="132" height="100" fill="url(#sky)"/>
+        <path d="M9 96Q60 90 141 94V109H9z" fill="#c9a45c"/>
+        <g fill="#6f8a3e"><circle cx="20" cy="94" r="5"/><circle cx="28" cy="95" r="3.5"/><circle cx="126" cy="93" r="4.5"/><circle cx="134" cy="94" r="3"/></g>
+        <path d="M112 96V78" stroke="#6b5a3a" stroke-width="1.4"/><path d="M112 78q-7 1-10 6M112 78q7 1 10 6M112 78q-3-5-8-6M112 78q4-5 9-5" stroke="#4f7a3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <g stroke="#3d2a1c" stroke-linecap="round" fill="none"><path d="M76 100C77 88 76 78 74 70" stroke-width="6"/><path d="M74 72C66 60 56 52 40 48" stroke-width="3"/><path d="M75 72C82 58 92 50 110 46" stroke-width="3"/><path d="M74 70C73 56 74 42 76 26" stroke-width="2.6"/><path d="M60 56C56 46 52 40 50 30" stroke-width="1.8"/><path d="M90 54C96 44 100 38 104 30" stroke-width="1.8"/></g>
+        <circle cx="84.6" cy="43.2" r="7.2" fill="#f7d51e"/><circle cx="79.2" cy="50.1" r="3.9" fill="#e8b10f"/><circle cx="88.9" cy="52.7" r="6.0" fill="#f2c230"/><circle cx="57.7" cy="34.2" r="5.3" fill="#f2c230"/><circle cx="129.2" cy="54.3" r="5.9" fill="#f5cc2a"/><circle cx="105.1" cy="24.8" r="6.1" fill="#f2c230"/><circle cx="91.3" cy="35.0" r="6.3" fill="#e8b10f"/><circle cx="55.7" cy="39.2" r="7.7" fill="#f9e04a"/><circle cx="104.2" cy="35.3" r="3.9" fill="#f9e04a"/><circle cx="70.8" cy="21.6" r="6.2" fill="#f7d51e"/><circle cx="108.1" cy="47.1" r="5.7" fill="#f7d51e"/><circle cx="62.8" cy="60.9" r="7.4" fill="#f9e04a"/><circle cx="90.4" cy="42.5" r="5.6" fill="#f7d51e"/><circle cx="39.1" cy="50.3" r="6.8" fill="#f9e04a"/><circle cx="48.4" cy="20.5" r="5.2" fill="#f9e04a"/><circle cx="112.6" cy="60.7" r="5.7" fill="#f2c230"/><circle cx="61.9" cy="51.4" r="7.6" fill="#e8b10f"/><circle cx="109.1" cy="51.4" r="4.1" fill="#e8b10f"/><circle cx="49.6" cy="59.7" r="6.6" fill="#e8b10f"/><circle cx="55.9" cy="54.3" r="6.5" fill="#f7d51e"/><circle cx="77.1" cy="27.4" r="4.2" fill="#f5cc2a"/><circle cx="92.0" cy="36.3" r="5.8" fill="#f5cc2a"/><circle cx="51.6" cy="35.6" r="7.0" fill="#f5cc2a"/><circle cx="86.5" cy="37.9" r="5.3" fill="#f2c230"/><circle cx="97.9" cy="52.1" r="6.2" fill="#f7d51e"/><circle cx="94.3" cy="67.3" r="6.3" fill="#f7d51e"/><circle cx="33.7" cy="50.8" r="7.8" fill="#f5cc2a"/><circle cx="82.1" cy="57.0" r="5.6" fill="#e8b10f"/><circle cx="84.9" cy="47.9" r="4.7" fill="#f2c230"/><circle cx="73.9" cy="42.8" r="6.6" fill="#f7d51e"/><circle cx="55.0" cy="52.1" r="6.6" fill="#f9e04a"/><circle cx="71.7" cy="25.2" r="5.9" fill="#f5cc2a"/><circle cx="87.4" cy="50.6" r="7.2" fill="#f2c230"/><circle cx="105.2" cy="38.3" r="3.6" fill="#f9e04a"/><circle cx="76.9" cy="51.8" r="5.5" fill="#f9e04a"/><circle cx="42.6" cy="52.2" r="5.6" fill="#f9e04a"/><circle cx="109.4" cy="46.8" r="5.7" fill="#f9e04a"/><circle cx="64.5" cy="50.1" r="5.2" fill="#f2c230"/><circle cx="76.4" cy="43.8" r="7.1" fill="#e8b10f"/><circle cx="80.8" cy="29.2" r="4.3" fill="#f2c230"/><circle cx="118.6" cy="62.6" r="4.2" fill="#f5cc2a"/><circle cx="28.4" cy="54.2" r="6.0" fill="#f7d51e"/><circle cx="130.9" cy="53.6" r="6.9" fill="#f2c230"/><circle cx="86.4" cy="16.5" r="4.5" fill="#f5cc2a"/><circle cx="106.7" cy="40.7" r="7.3" fill="#f7d51e"/><circle cx="44.1" cy="57.0" r="7.2" fill="#f5cc2a"/><circle cx="88.4" cy="17.2" r="4.2" fill="#f5cc2a"/><circle cx="111.6" cy="61.0" r="7.0" fill="#f2c230"/><circle cx="106.2" cy="41.9" r="3.8" fill="#f5cc2a"/><circle cx="71.3" cy="39.4" r="3.8" fill="#f2c230"/><circle cx="106.5" cy="32.8" r="3.6" fill="#f7d51e"/><circle cx="82.5" cy="31.7" r="4.4" fill="#f9e04a"/><circle cx="81.1" cy="32.6" r="4.6" fill="#f5cc2a"/><circle cx="21.4" cy="51.6" r="7.5" fill="#f2c230"/><circle cx="59.0" cy="53.4" r="4.9" fill="#f2c230"/><circle cx="80.3" cy="48.8" r="7.5" fill="#f2c230"/><circle cx="29.8" cy="49.9" r="7.5" fill="#e8b10f"/><circle cx="119.9" cy="40.4" r="4.2" fill="#f2c230"/><circle cx="105.1" cy="47.3" r="5.4" fill="#f9e04a"/><circle cx="101.6" cy="29.6" r="5.6" fill="#f7d51e"/><circle cx="89.4" cy="34.7" r="3.8" fill="#f2c230"/><circle cx="59.6" cy="56.8" r="7.6" fill="#f2c230"/><circle cx="86.6" cy="56.6" r="6.5" fill="#f9e04a"/><circle cx="86.4" cy="34.3" r="6.7" fill="#f7d51e"/><circle cx="108.6" cy="31.7" r="3.8" fill="#f7d51e"/><circle cx="53.5" cy="29.0" r="4.5" fill="#f9e04a"/><circle cx="41.1" cy="57.0" r="5.4" fill="#f9e04a"/><circle cx="71.8" cy="51.4" r="4.0" fill="#f2c230"/><circle cx="89.6" cy="51.8" r="5.9" fill="#f2c230"/><circle cx="99.3" cy="35.9" r="7.1" fill="#f9e04a"/><circle cx="80.2" cy="61.3" r="4.4" fill="#e8b10f"/><circle cx="100.2" cy="47.4" r="5.4" fill="#e8b10f"/><circle cx="67.4" cy="19.6" r="4.5" fill="#f2c230"/><circle cx="99.2" cy="31.1" r="4.1" fill="#f9e04a"/><circle cx="21.2" cy="52.8" r="6.8" fill="#f9e04a"/><circle cx="77.2" cy="58.6" r="7.4" fill="#f9e04a"/><circle cx="60.3" cy="28.3" r="4.2" fill="#e8b10f"/><circle cx="107.7" cy="67.4" r="6.0" fill="#f2c230"/><circle cx="130.3" cy="54.8" r="3.5" fill="#e8b10f"/><circle cx="100.6" cy="51.7" r="5.8" fill="#f7d51e"/><circle cx="126.0" cy="49.1" r="3.7" fill="#f7d51e"/><circle cx="101.8" cy="36.5" r="5.9" fill="#f2c230"/><circle cx="52.8" cy="29.2" r="5.0" fill="#e8b10f"/><circle cx="116.9" cy="40.4" r="7.2" fill="#f5cc2a"/><circle cx="56.6" cy="23.8" r="5.9" fill="#f5cc2a"/><circle cx="63.7" cy="29.3" r="6.1" fill="#f2c230"/><circle cx="83.2" cy="57.4" r="4.0" fill="#e8b10f"/><circle cx="67.1" cy="30.2" r="4.6" fill="#f9e04a"/><circle cx="124.8" cy="66.7" r="7.5" fill="#f7d51e"/><circle cx="69.6" cy="53.4" r="7.1" fill="#f9e04a"/><circle cx="112.6" cy="40.5" r="7.9" fill="#e8b10f"/><circle cx="64.2" cy="53.8" r="3.7" fill="#f2c230"/><circle cx="93.5" cy="59.9" r="6.6" fill="#f5cc2a"/><circle cx="74.1" cy="57.8" r="7.9" fill="#f7d51e"/><circle cx="48.1" cy="36.6" r="4.8" fill="#e8b10f"/><circle cx="76.7" cy="45.2" r="7.9" fill="#e8b10f"/><circle cx="110.7" cy="66.1" r="5.5" fill="#f9e04a"/><circle cx="94.8" cy="17.7" r="3.9" fill="#f5cc2a"/><circle cx="96.0" cy="48.8" r="5.8" fill="#f7d51e"/><circle cx="60.1" cy="45.5" r="4.2" fill="#e8b10f"/><circle cx="57.1" cy="35.4" r="5.0" fill="#f9e04a"/><circle cx="103.7" cy="56.5" r="7.3" fill="#f7d51e"/><circle cx="52.9" cy="63.7" r="4.8" fill="#f9e04a"/><circle cx="106.7" cy="50.2" r="7.7" fill="#f9e04a"/><circle cx="49.9" cy="57.0" r="4.8" fill="#f2c230"/><circle cx="93.2" cy="45.0" r="7.0" fill="#e8b10f"/><circle cx="28.0" cy="46.4" r="7.4" fill="#f5cc2a"/><circle cx="67.4" cy="33.0" r="5.3" fill="#f5cc2a"/><circle cx="42.1" cy="38.2" r="7.6" fill="#f5cc2a"/><circle cx="110.2" cy="47.5" r="4.7" fill="#f9e04a"/><circle cx="82.4" cy="44.8" r="5.3" fill="#f2c230"/><circle cx="69.8" cy="58.7" r="5.7" fill="#f2c230"/><circle cx="79.6" cy="38.5" r="6.0" fill="#f2c230"/><circle cx="105.2" cy="52.3" r="5.2" fill="#f5cc2a"/><circle cx="79.6" cy="57.0" r="6.9" fill="#f2c230"/><circle cx="86.8" cy="40.7" r="6.1" fill="#f9e04a"/><circle cx="109.8" cy="54.3" r="7.3" fill="#f7d51e"/><circle cx="92.1" cy="49.3" r="5.4" fill="#f9e04a"/><circle cx="25.8" cy="38.1" r="5.4" fill="#e8b10f"/><circle cx="36.1" cy="56.8" r="7.7" fill="#f5cc2a"/><circle cx="22.0" cy="46.8" r="4.5" fill="#f2c230"/><circle cx="71.8" cy="30.5" r="7.3" fill="#e8b10f"/><circle cx="124.7" cy="55.4" r="4.5" fill="#f7d51e"/><circle cx="62.0" cy="44.3" r="5.9" fill="#e8b10f"/><circle cx="65.6" cy="49.0" r="7.7" fill="#f2c230"/><circle cx="83.0" cy="38.0" r="5.9" fill="#e8b10f"/><circle cx="94.3" cy="44.5" r="4.6" fill="#f2c230"/><circle cx="108.3" cy="56.0" r="3.6" fill="#e8b10f"/><circle cx="31.8" cy="46.2" r="6.5" fill="#f9e04a"/><circle cx="81.0" cy="60.4" r="5.1" fill="#e8b10f"/><circle cx="115.4" cy="44.5" r="3.8" fill="#e8b10f"/><circle cx="45.3" cy="55.3" r="4.5" fill="#f9e04a"/><circle cx="115.4" cy="46.0" r="4.5" fill="#e8b10f"/><circle cx="65.2" cy="54.0" r="5.3" fill="#f2c230"/><circle cx="118.9" cy="52.4" r="3.8" fill="#e8b10f"/><circle cx="82.7" cy="30.4" r="8.0" fill="#f2c230"/><circle cx="85.6" cy="51.3" r="3.6" fill="#e8b10f"/><circle cx="23.0" cy="36.2" r="3.5" fill="#f9e04a"/><circle cx="109.5" cy="55.6" r="6.9" fill="#e8b10f"/><circle cx="98.2" cy="21.6" r="6.7" fill="#f2c230"/>
+        <g fill="#f2c230"><circle cx="66" cy="100" r="1.6"/><circle cx="88" cy="101" r="1.6"/><circle cx="96" cy="99" r="1.3"/><circle cx="58" cy="102" r="1.3"/></g>
+        </g>
+        <rect x="73" y="9" width="4" height="100" fill="#f3e2d4"/><rect x="9" y="57" width="132" height="4" fill="#f3e2d4"/>
+        <rect x="-4" y="114" width="158" height="9" rx="3" fill="#e9d2c1"/>
+        <path d="M18 114h18l-3-12h-12z" fill="#c84a32"/><path d="M27 102c-6-8-10-10-14-10 4 6 8 8 14 10m0 0c2-10 6-14 12-16-2 8-6 12-12 16m0 0c0-8 0-12 1-16" stroke="#3f7a4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>
+
+      <!-- planta pendurada -->
+      <svg class="hang art" viewBox="0 0 60 130" aria-hidden="true">
+        <path d="M30 0v52M30 30L14 58M30 30l16 28" stroke="#5a3420" stroke-width="1.5"/>
+        <path d="M12 56h36l-5 18H17z" fill="#c84a32"/>
+        <g fill="none" stroke="#3f7a4a" stroke-width="3" stroke-linecap="round"><path d="M18 70c-6 18-4 34-8 50"/><path d="M28 72c0 16 4 28 2 44"/><path d="M42 70c6 14 6 26 10 38"/></g>
+        <g fill="#4f9a5a"><ellipse cx="13" cy="88" rx="5" ry="3"/><ellipse cx="11" cy="104" rx="5" ry="3"/><ellipse cx="30" cy="96" rx="5" ry="3"/><ellipse cx="30" cy="112" rx="5" ry="3"/><ellipse cx="47" cy="86" rx="5" ry="3"/><ellipse cx="51" cy="102" rx="5" ry="3"/></g>
+      </svg>
+
+      <!-- Matias -->
+      <img class="dog" src="img/matias.png" alt="">
+
+      <!-- planta alta -->
+      <svg class="tall art" viewBox="0 0 80 150" aria-hidden="true">
+        <g fill="#3f7a4a"><path d="M40 100C20 86 4 70 2 44c18 6 32 24 38 56"/><path d="M40 100c2-30 12-56 34-70 0 28-14 54-34 70"/></g>
+        <g fill="#4f9a5a"><path d="M40 100C30 70 30 40 42 10c10 26 8 60-2 90"/><path d="M40 100C26 90 12 84 8 70c14 0 26 12 32 30"/><path d="M40 100c8-14 20-22 34-22-6 14-18 20-34 22"/></g>
+        <path d="M14 98h52l-7 50H21z" fill="#c84a32"/><path d="M11 94h58v9H11z" fill="#a83a26"/>
+      </svg>
+    </div>
+    <div class="board">
+      <h3>Por que a gente te ama</h3>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:22px"><button class="btn" id="next" hidden>Continuar</button></div>
+</section>
+
+<section id="fim" class="screen">
+  <div class="fim-wrap">
+    <div style="text-align:left"><button class="back" data-to="casa">‹ Voltar pro mural</button></div>
+    <h1>Feliz 30, Larissa!</h1>
+    <p>São 30 cartas, 30 motivos e uma porção de gente que te ama. Esperamos que você tenha gostado.</p>
+    <div class="card">
+      <h2>Elas vão chegar de verdade</h2>
+      <p>Esses cartões vão ser impressos e entregues nas suas mãos. Dessa vez a gente promete não demorar dois meses.</p>
+    </div>
+    <div class="card">
+      <h2>E tem mais um presente</h2>
+      <p>Já caiu na sua conta um Pix de</p>
+      <div class="pix">R$ 210,00</div>
+      <p>Algumas ideias do que fazer com ele:</p>
+      <ul><li>Ideia 1 do grupo</li><li>Ideia 2 do grupo</li><li>Ideia 3 do grupo</li></ul>
+    </div>
+    <p class="note">As ideias do Pix e as cartas que faltam são provisórias.</p>
+  </div>
+</section>
+
+<button class="som" id="som" aria-label="Ligar ou desligar o som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="Carta aberta">
+  <div class="letter" id="letter"></div>
+</div>
+
+<script>
+{
+/* ===== CARTAS =====
+   Para trocar: edite "de", "texto" e "foto" (ex.: "fotos/jubi-1.jpg").
+   Se a foto não existir, aparece um quadro no lugar. */
+const PRIMEIRA = {de:"todos nós", foto:"fotos/grupo-1.jpg", texto:"Aqui vai a primeira carta do grupo, a que abre tudo.", grupo:true};
+const ULTIMA   = {de:"todos nós", foto:"fotos/grupo-2.jpg", texto:"Aqui vai a última carta do grupo, a que fecha o mural.", grupo:true};
+const AMIGOS = [
+  {de:"jubi", foto:"fotos/jubi-1.jpg", texto:"pq tem bolo gelado enrolado no alumínio e bem-casado nas suas festas"},
+  {de:"jubi", foto:"fotos/jubi-2.jpg", texto:"você deixa minha vida mais bonita com seus desenhos e colagens"},
+  {de:"jubi", foto:"fotos/jubi-3.jpg", texto:"sou grata pelos nossos tabaquinhos regados a muita conversa"},
+  {de:"jubi", foto:"fotos/jubi-4.jpg", texto:"sou muito grata pela nossa amizade, lari! você é uma das minhas maiores referências de afeto, cuidado e respeito. é maravilhoso acompanhar e ser acompanhada por você há tanto tempo. obrigada por cada abraço, escuta e diálogo! mas, também, por cada churros que comemos juntas depois da aula do teatro, cada clube social compartilhado depois de andarmos de patins, passeio com o ozzy, carnaval, festinha, bar, viagem, faxina musical… obrigada por ser uma figura tão grande, forte e bonita na minha vida. você é maravilhosa e eu te amo muito!!!!! feliz 30tou e que venham mais inúmeros “ous” ao seu lado! 🩵💚🩷❤️💙💜💛🧡"},
+  {de:"lele", foto:"fotos/lele-1.jpg", texto:"lassira, você é uma pessoa muito empática, que ajuda e é querida com todos, mas também consegue colocar limites e falar verdades quando preciso. acho que é um esforço diário manter esse equilíbrio, mas eu admiro muito que ele funciona muito bem e isso me faz confiar muito em você."},
+  {de:"lele", foto:"fotos/lele-2.jpg", pos:"86% 0%", texto:"eu acho muito incrível que nosso grupo de amigos num geral já passou por muitas coisas e já viveu em muitos lugares, mas a gente continua próximo e pode contar um com o outro. você é uma pessoa que eu sinto que não importa onde esteja, vai dar o máximo para ajudar seus amigos. seja se encontrar pessoalmente, dar algum apoio ou incentivo, prestigiar ou parabenizar por algum momento importante, mas também ouvir os áudios e fazer comentários e perguntas para que a gente se sinta ouvidos e acolhidos."},
+  {de:"lele", foto:"fotos/lele-3.jpg", texto:"a sua existência já é muita coisa para estarmos gratos, vc é uma pessoa muito querida e importante para nós e para o mundo. você nos inspira a ser pessoas melhores, mais pacientes, mais dedicadas, mais fieis à quem nós somos e o que acreditamos."},
+  {de:"lele", foto:"fotos/lele-4.jpg", texto:"essa é a minha foto favorita com você porque primeiramente ela é nossa foto SÓ NOSSA e também porque vejo como é uma boa representação nossa e da nossa amizade: nós, lindas, felizes, colocando a conversa em dia, em um lugar que amamos 💛"},
+  {de:"tutu", foto:"fotos/tutu-1.jpg", texto:"queria achar uma foto mais antiga nossa, pra representar o que vc foi pra mim, lá na quarta série (então eu quero que vc visualize essa época kkk). mesmo tão nova, eu já te enxergava com um coração imenso e sentia muita vontade de estar perto de vc. e mesmo depois do nosso grupo se desfazer, por mudança de escola, vc fez questão de estar próxima. te admiro desde essa época. vc é incrível!"},
+  {de:"tutu", foto:"fotos/tutu-2.jpg", texto:"amo muito essa foto do carnaval de bh!! e que delícia que iremos vivenciar isso juntas novamente. mas gosto muito dela, pq sinto que foi nosso segundo reencontro como amigas. tínhamos carinho e muito afeto pela outra, mesmo na distância, física e até emocional. mas depois desse carnaval, sinto que voltamos da onde paramos e vi o quanto ainda temos uma amizade MUITO linda pela frente."},
+  {de:"tutu", foto:"fotos/tutu-3.jpg", texto:"algo que passei a te admirar mais ainda, foi quando eu me tornei mãe. vc sempre foi muito prestativa e atenta aos percalços da maternidade, sempre me prestando um apoio muito genuíno e sincero. digo com muita tranquilidade, que vc é a própria definição de rede de apoio. e se tem uma coisa que escutei por aí e que eu vejo em vc, é que amamos mais nossos amigos, depois que a gente vê a relação deles com os nossos filhos."},
+  {de:"tutu", foto:"fotos/tutu-4.jpg", texto:"obrigada por ser uma amiga tão amorosa, de um coração tão imenso e bondoso. conte comigo pra tudo! sua amizade tem um lugar mais do que especial no meu coração. que essa nova década seja recheada de muitas aventuras boas, momentos marcantes e crescimento. estarei aqui do seu lado, te admirando, prestando apoio, vivendo junto com vc. te amo demais!!"},
+  {de:"vivi", foto:"fotos/vivi-1.jpg", texto:"pra mim tá com você e ser sua amiga é exatamente essa sensação de tá no sol. faz ver tudo com mais clareza e mais beleza, aquece, conforta e dá vontade de levantar da cama pra viver!"},
+  {de:"vivi", foto:"fotos/vivi-2.jpg", texto:"como eu sou grata por poder aprender com você!!!!! toda vez que a gente se encontra você diz que eu te apresento algo, mas eu sei que toda vez que a gente se encontra você também me apresenta algo. aprendo muito com você, e não é só na época que você me emprestava folha de fichário ou me explicava uma matéria, é também quando eu aprendo um jeito de olhar pra algo ou uma respiração pra ajudar na ansiedade. eu sou muito grata pela nossa amizade, que nunca consome e sempre constrói."},
+  {de:"vivi", foto:"fotos/vivi-3.jpg", texto:"admiro muito como você soube construir um lar em tempo recorde. você chegou, transformou seu espaço, abriu as portas pra quem você ama e fez do seu cantinho um lar. tudo lindo e tudo com a sua cara. acho que você tem tudo que eu considero mais importante pra fazer isso, e é por isso que deu certo (você sabe quem você é, você sabe o que você acha bonito, você coloca amor nas coisas e você faz o que precisa ser feito)."},
+  {de:"vivi", foto:"fotos/vivi-4.jpg", texto:"lembro quando você me deu um caderninho que contava a história de duas plantas (eu e você). me encanta muito ver onde aquela você que me escreveu aquela história chegou. crescer com você é acompanhar de perto o florescer apoteótico do maior, mais forte e lindo ipê amarelo que eu já vi."},
+  {de:"berr", foto:"fotos/berr-1.jpg", texto:"Aqui vai a carta 1 de berr."},
+  {de:"berr", foto:"fotos/berr-2.jpg", texto:"Aqui vai a carta 2 de berr."},
+  {de:"berr", foto:"fotos/berr-3.jpg", texto:"Aqui vai a carta 3 de berr."},
+  {de:"berr", foto:"fotos/berr-4.jpg", texto:"Aqui vai a carta 4 de berr."},
+  {de:"loércia", foto:"fotos/loercia-1.jpg", texto:"Aqui vai a carta 1 de loércia."},
+  {de:"loércia", foto:"fotos/loercia-2.jpg", texto:"Aqui vai a carta 2 de loércia."},
+  {de:"loércia", foto:"fotos/loercia-3.jpg", texto:"Aqui vai a carta 3 de loércia."},
+  {de:"loércia", foto:"fotos/loercia-4.jpg", texto:"Aqui vai a carta 4 de loércia."},
+  {de:"bruna", foto:"fotos/bruna-1.jpg", texto:"Aqui vai a carta 1 de bruna."},
+  {de:"bruna", foto:"fotos/bruna-2.jpg", texto:"Aqui vai a carta 2 de bruna."},
+  {de:"bruna", foto:"fotos/bruna-3.jpg", texto:"Aqui vai a carta 3 de bruna."},
+  {de:"bruna", foto:"fotos/bruna-4.jpg", texto:"Aqui vai a carta 4 de bruna."}
+];
+const CARTAS=[PRIMEIRA,...AMIGOS,ULTIMA];
+const TOTAL=CARTAS.length, IFIRST=0, ILAST=TOTAL-1;
+
+
+/* ===== SONS =====
+   Os sons são gerados pelo navegador. Batida, latido e virar usam os arquivos da pasta "sons/";
+   os outros (cartas caindo, alfinete) são gerados pelo navegador. */
+const ARQ={batida:'sons/batida.mp3',latido:'sons/latido.mp3',virar:'sons/virar.mp3'};
+const AUD={};for(const k in ARQ){try{AUD[k]=new Audio(ARQ[k]);AUD[k].preload='auto'}catch(e){}}
+let somOn=true, ctx=null, nb=null;
+const somBtn=document.querySelector('#som');
+somBtn.addEventListener('click',()=>{somOn=!somOn;somBtn.classList.toggle('off',!somOn);if(somOn)ac()});
+function ac(){
+  try{
+    if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();
+      nb=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=nb.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1;}
+    if(ctx.state==='suspended')ctx.resume();
+  }catch(e){return null}
+  return ctx;
+}
+function env(g,t,peak,dur,att=.004){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(.0001,t+dur)}
+function ruido(t,dur,o){const c=ctx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=nb;f.type=o.type||'bandpass';f.frequency.setValueAtTime(o.f,t);if(o.f2)f.frequency.exponentialRampToValueAtTime(o.f2,t+dur);f.Q.value=o.q||1;env(g,t,o.gain||.4,dur,o.att);s.connect(f).connect(g).connect(c.destination);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
+function tom(t,dur,f1,f2,gain,type){const c=ctx,o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);env(g,t,gain,dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.05)}
+const SINT={
+  batida(){const t=ctx.currentTime+.02;[0,.24,.48].forEach(d=>{tom(t+d,.16,150,55,.9);ruido(t+d,.06,{type:'lowpass',f:1200,gain:.5})})},
+  latido(){const t=ctx.currentTime+.02;[0,.32].forEach(d=>{const c=ctx,o=c.createOscillator(),f1=c.createBiquadFilter(),f2=c.createBiquadFilter(),g=c.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(330,t+d);o.frequency.linearRampToValueAtTime(560,t+d+.04);o.frequency.exponentialRampToValueAtTime(260,t+d+.18);
+    f1.type='bandpass';f1.frequency.value=800;f1.Q.value=3;f2.type='bandpass';f2.frequency.value=1500;f2.Q.value=4;
+    env(g,t+d,.9,.2,.01);o.connect(f1).connect(g);o.connect(f2).connect(g);g.connect(c.destination);o.start(t+d);o.stop(t+d+.25);
+    ruido(t+d,.12,{f:1800,q:1.5,gain:.25,att:.01})})},
+  cartas(){const t=ctx.currentTime+.02;ruido(t,1.8,{f:400,f2:2500,q:.7,gain:.18,att:.3})},
+  carta(){ruido(ctx.currentTime+.01,.09+Math.random()*.06,{f:1800+Math.random()*2500,q:1.2,gain:.22})},
+  virar(){const t=ctx.currentTime+.01;ruido(t,.22,{type:'highpass',f:900,f2:4000,gain:.35,att:.03});ruido(t+.18,.05,{f:2500,gain:.2})},
+  alfinete(){const t=ctx.currentTime+.01;tom(t,.05,1800,900,.25,'triangle');ruido(t,.03,{f:3000,gain:.2})}
+};
+function som(nome){
+  if(!somOn||!ac())return;
+  if(!ARQ[nome]){SINT[nome]&&SINT[nome]();return}
+  try{const a=AUD[nome]||new Audio(ARQ[nome]);a.currentTime=0;a.play().catch(()=>SINT[nome]&&SINT[nome]())}catch(e){SINT[nome]&&SINT[nome]()}
+}
+
+const $=s=>document.querySelector(s);
+const room=$('#room'), slot=$('#slot'), hint=$('#hint'), grid=$('#grid'), veil=$('#veil'), letter=$('#letter'), count=$('#count');
+const lidas=[]; let aberta=-1, saiu=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* navegação: #intro, #casa, #fim — o botão voltar do celular também funciona */
+const TELAS=['intro','casa','fim'];
+function render(){
+  const id=TELAS.includes(location.hash.slice(1))?location.hash.slice(1):'intro';
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  if (id!=='casa') veil.classList.remove('on');
+  scrollTo(0,0);
+}
+const ir=id=>{location.hash=id};
+addEventListener('hashchange',render); render();
+document.querySelectorAll('[data-to]').forEach(b=>b.addEventListener('click',()=>ir(b.dataset.to)));
+$('#go').addEventListener('click',()=>{
+  ac(); ir('casa'); som('batida');
+  if(!saiu){hint.textContent='Toc, toc, toc!';setTimeout(()=>{som('latido');if(!saiu)hint.textContent='Toque na abertura de cartas da porta (a dourada)'},1300)}
+});
+$('#next').addEventListener('click',()=>ir('fim'));
+
+function foto(c,label,inteira){
+  const d=document.createElement('div');d.className='ph'+(inteira?' fit':'');d.textContent=label;
+  // aceita .jpg, .jpeg, .png etc. — tenta cada extensão até achar a foto
+  const base=c.foto.replace(/\.[a-z]+$/i,''), EXT=['.jpg','.jpeg','.png','.JPG','.JPEG','.PNG','.webp'];
+  let k=0; const img=new Image(); img.alt='';
+  img.style.objectPosition=c.pos||'50% 28%';   // nas miniaturas, puxa o corte pra cima (cabeças)
+  img.onerror=()=>{k++; if(k<EXT.length) img.src=base+EXT[k]; else img.remove()};
+  if (inteira){ // foto inteira, sem cortar, com fundo desfocado da própria foto
+    const bg=new Image(); bg.alt=''; bg.className='blur';
+    img.onload=()=>{bg.src=img.src; d.insertBefore(bg,img)};
+  }
+  img.src=base+EXT[0]; d.appendChild(img);
+  return d;
+}
+grid.innerHTML=Array.from({length:TOTAL},()=>'<div class="cell"></div>').join('');
+
+const rnd=Math.random;
+const envs=CARTAS.map((c,i)=>{
+  const b=document.createElement('button');
+  b.className='env'+(c.grupo?' grupo':'')+(i===IFIRST?'':' locked');
+  b.setAttribute('aria-label',c.grupo?'Carta do grupo':'Carta de '+c.de);
+  let x=3+rnd()*74, y=70+rnd()*19;
+  if (i===IFIRST){x=38;y=72} if (i===ILAST){x=44;y=80}
+  b.dataset.r=(rnd()*44-22).toFixed(1); b.dataset.x=x; b.dataset.y=y;
+  b.style.left=x+'%'; b.style.top=y+'%';
+  b.style.zIndex = i===IFIRST ? 60 : i===ILAST ? 1 : 2+Math.floor(rnd()*50);
+  b.tabIndex=-1;
+  b.addEventListener('click',()=>abrir(i));
+  room.appendChild(b); return b;
+});
+
+function soltar(){
+  if (saiu) return; saiu=true;
+  slot.classList.add('open'); som('cartas');
+  const rr=room.getBoundingClientRect(), sr=slot.getBoundingClientRect();
+  const sx=sr.left+sr.width/2-rr.left, sy=sr.top+sr.height/2-rr.top;
+  envs.forEach(b=>{
+    const fx=b.dataset.x/100*rr.width+b.offsetWidth/2, fy=b.dataset.y/100*rr.height+b.offsetHeight/2;
+    b.style.transition='none'; b.style.transform=`translate(${sx-fx}px,${sy-fy}px) scale(.3)`;
+  });
+  room.offsetWidth;
+  const ordem=[...envs.keys()].filter(i=>i!==IFIRST).concat(IFIRST);
+  ordem.forEach((i,k)=>{const b=envs[i];
+    setTimeout(()=>{if(k%2===0)som('carta');b.style.transition='';b.classList.add('out');b.style.transform=`rotate(${b.dataset.r}deg)`;b.tabIndex=0},reduce?0:250+k*65);
+  });
+  setTimeout(()=>{envs[IFIRST].classList.add('next');hint.textContent='Comece pela carta vermelha que brilha: ela é de todos nós'},reduce?0:250+TOTAL*65);
+}
+slot.addEventListener('click',soltar);
+
+function liberada(i){
+  if (i===IFIRST) return true;
+  if (i===ILAST) return lidas.length===TOTAL-1;
+  return lidas.includes(IFIRST);
+}
+function abrir(i,releitura){
+  if (!releitura && !liberada(i)){
+    hint.textContent = !lidas.includes(IFIRST) ? 'Primeiro a carta vermelha que brilha!' : `A outra carta vermelha é a última. Faltam ${TOTAL-1-lidas.length} antes dela.`;
+    return;
+  }
+  const c=CARTAS[i]; aberta=i; letter.innerHTML='';
+  // frente: a foto inteira, como um cartão-postal 15x10
+  const front=document.createElement('button');front.className='front';front.setAttribute('aria-label','Virar o cartão');
+  front.appendChild(foto(c,'foto de '+c.de,true));
+  const fn=document.createElement('span');fn.className='flipnote';fn.textContent='toque na foto pra virar o cartão';front.appendChild(fn);
+  // verso: foto pequena, nome e texto
+  const pc=document.createElement('div');pc.className='pc'+(c.grupo?' g':'');
+  const L=document.createElement('div');L.className='pc-l';
+  L.appendChild(foto(c,'foto de '+c.de));
+  const de=document.createElement('div');de.className='from';de.textContent=c.de;
+  L.appendChild(de);
+  const R=document.createElement('div');R.className='pc-r';
+  R.innerHTML='<div class="stamp"><svg viewBox="0 0 40 48"><rect width="40" height="48" fill="#d0402f"/><circle cx="20" cy="20" r="9" fill="#f2c230"/><circle cx="13" cy="25" r="6" fill="#f2c230"/><circle cx="27" cy="25" r="6" fill="#f2c230"/><path d="M20 28v12" stroke="#5a3420" stroke-width="2.5"/><text x="20" y="46" text-anchor="middle" font-size="6.5" font-weight="800" fill="#fff8f0" font-family="Nunito,sans-serif">30 ANOS</text></svg></div>';
+  const p=document.createElement('p');p.textContent=c.texto;if(c.texto.length>450)p.className='longo';R.appendChild(p);
+  const to=document.createElement('div');to.className='to';to.textContent='Para: Larissa';R.appendChild(to);
+  pc.append(L,R);
+  const face=document.createElement('div');face.className='face';face.appendChild(front);letter.appendChild(face);
+  let lado='frente';
+  const bar=document.createElement('div');bar.className='lbtn';
+  const vb=document.createElement('button');vb.className='btn';vb.textContent='↻ Virar';
+  const b=document.createElement('button');b.className='btn dark';b.textContent=lidas.includes(i)?'Fechar':'Pregar no mural';
+  const virar=()=>{
+    som('virar'); face.classList.add('half');
+    setTimeout(()=>{face.replaceChildren(lado==='frente'?pc:front);lado=lado==='frente'?'verso':'frente';face.classList.remove('half');letter.scrollTop=0},reduce?0:220);
+  };
+  front.addEventListener('click',virar);vb.addEventListener('click',virar);
+  b.addEventListener('click',fechar);bar.append(vb,b);letter.appendChild(bar);
+  veil.classList.add('on');letter.scrollTop=0;b.focus({preventScroll:true});
+}
+function fechar(){
+  veil.classList.remove('on');
+  const i=aberta; aberta=-1;
+  if (i<0||lidas.includes(i)) return;
+  lidas.push(i); envs[i].classList.remove('next'); envs[i].classList.add('gone'); envs[i].tabIndex=-1;
+  const c=CARTAS[i], cell=grid.children[lidas.length-1];
+  const pin=document.createElement('button');pin.className='pin'+(c.grupo?' g':'');
+  pin.style.transform=`rotate(${(rnd()*10-5).toFixed(1)}deg)`;pin.setAttribute('aria-label','Reler carta de '+c.de);
+  pin.appendChild(foto(c,c.de));pin.addEventListener('click',()=>abrir(i,true));
+  cell.replaceWith(pin); som('alfinete');
+  count.textContent=`${lidas.length}/${TOTAL}`;
+  if (i===IFIRST){envs.forEach((e,k)=>{if(k!==ILAST)e.classList.remove('locked')});hint.textContent='Agora abra as outras, na ordem que quiser'}
+  else if (lidas.length===TOTAL-1){envs[ILAST].classList.remove('locked');envs[ILAST].classList.add('next');hint.textContent='Falta só a última carta vermelha, de todos nós'}
+  else if (lidas.length===TOTAL){hint.textContent='Seu mural está completo!';$('#next').hidden=false;$('#next').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+  else hint.textContent=`Faltam ${TOTAL-lidas.length} cartas`;
+}
+veil.addEventListener('click',e=>{if(e.target===veil)fechar()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&veil.classList.contains('on'))fechar()});
+}
+</script>
+</body>
+</html>

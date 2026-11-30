@@ -1,0 +1,6 @@
+Fotos das cartas. Os nomes precisam ser assim (tudo minúsculo, sem acento),
+em .jpg, .jpeg ou .png:
+
+grupo-1   grupo-2
+jubi-1 a jubi-4     lele-1 a lele-4     tutu-1 a tutu-4     vivi-1 a vivi-4   (já estão aqui)
+berr-1 a berr-4     loercia-1 a loercia-4     bruna-1 a bruna-4   (faltam)
